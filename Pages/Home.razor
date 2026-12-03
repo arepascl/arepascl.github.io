@@ -1,0 +1,187 @@
+﻿@page "/"
+@using Portfolio.Datos
+
+<PageTitle>@MisDatos.Nombre · Portfolio</PageTitle>
+
+<!-- Menú superior -->
+<header class="menu">
+    <div class="contenedor menu-dentro">
+        <a href="#inicio" class="logo"><span>F</span>@MisDatos.Nombre</a>
+        <nav>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#formacion">Formación</a>
+            <a href="#contacto" class="boton-menu">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Portada -->
+<section id="inicio" class="portada">
+    <div class="contenedor portada-dentro">
+        <div class="portada-texto">
+            <p class="saludo">👋 Hola, soy</p>
+            <h1>@MisDatos.Nombre</h1>
+            <p class="puesto">@MisDatos.Puesto</p>
+            <p class="intro">@MisDatos.Intro</p>
+            <div class="botones">
+                <a href="#proyectos" class="boton boton-oro">Ver proyectos</a>
+                <a href="#contacto" class="boton boton-borde">Contactar</a>
+            </div>
+            <div class="redes">
+                <a href="@MisDatos.GitHub" target="_blank" rel="noopener" title="GitHub">
+                    <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub" />
+                </a>
+                <a href="@MisDatos.LinkedIn" target="_blank" rel="noopener" title="LinkedIn">
+                    <img src="img/linkedin.svg" alt="LinkedIn" />
+                </a>
+                <a href="mailto:@MisDatos.Email" title="Email">
+                    <img src="img/email.svg" alt="Email" />
+                </a>
+                <span class="ubicacion">📍 @MisDatos.Ubicacion</span>
+            </div>
+        </div>
+        <div class="foto">
+            <img src="img/foto.jpg" alt="Foto de @MisDatos.Nombre" />
+        </div>
+    </div>
+</section>
+
+<main>
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="seccion">
+        <div class="contenedor estrecho">
+            <h2><span>🙋‍♂️</span> Sobre mí</h2>
+            @foreach (var parrafo in MisDatos.SobreMi)
+            {
+                <p class="texto">@parrafo</p>
+            }
+            <div class="idiomas">
+                @foreach (var idioma in MisDatos.Idiomas)
+                {
+                    <span class="chip">🗣️ @idioma.Nombre · <b>@idioma.Nivel</b></span>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="seccion gris">
+        <div class="contenedor">
+            <h2><span>🛠️</span> Habilidades</h2>
+            <p class="subtitulo">Tecnologías y herramientas con las que trabajo</p>
+            <div class="rejilla-habilidades">
+                @foreach (var grupo in MisDatos.Habilidades)
+                {
+                    <div class="tarjeta">
+                        <h3>@grupo.Emoji @grupo.Titulo</h3>
+                        <div class="tecnologias">
+                            @foreach (var tec in grupo.Tecnologias)
+                            {
+                                <div class="tecnologia">
+                                    <img src="@tec.Icono" alt="@tec.Nombre" loading="lazy" />
+                                    <span>@tec.Nombre</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experiencia" class="seccion">
+        <div class="contenedor estrecho">
+            <h2><span>💼</span> Experiencia</h2>
+
+            <h3 class="grupo">Desarrollo de software</h3>
+            <div class="linea-tiempo">
+                @foreach (var exp in MisDatos.Desarrollo)
+                {
+                    <BloqueExperiencia Datos="exp" Destacada="true" />
+                }
+            </div>
+
+            <h3 class="grupo">Hostelería · Recepción</h3>
+            <div class="linea-tiempo">
+                @foreach (var exp in MisDatos.Hosteleria)
+                {
+                    <BloqueExperiencia Datos="exp" />
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="seccion gris">
+        <div class="contenedor">
+            <h2><span>🚀</span> Proyectos</h2>
+            <p class="subtitulo">Lo que estoy construyendo</p>
+            @foreach (var p in MisDatos.Proyectos)
+            {
+                <article class="proyecto">
+                    <div class="proyecto-imagen"><img src="@p.Imagen" alt="Captura de @p.Nombre" /></div>
+                    <div class="proyecto-texto">
+                        <span class="estado">🚧 @p.Estado</span>
+                        <h3>@p.Nombre</h3>
+                        <p>@p.Descripcion</p>
+                        <div class="etiquetas">
+                            @foreach (var e in p.Etiquetas)
+                            {
+                                <span>@e</span>
+                            }
+                        </div>
+                        <div class="botones">
+                            @if (p.Demo is not null)
+                            {
+                                <a href="@p.Demo" target="_blank" rel="noopener" class="boton boton-oscuro">🌐 Ver demo</a>
+                            }
+                            @if (p.Codigo is not null)
+                            {
+                                <a href="@p.Codigo" target="_blank" rel="noopener" class="boton boton-borde-oscuro">💻 Código</a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    <!-- Formación -->
+    <section id="formacion" class="seccion">
+        <div class="contenedor estrecho">
+            <h2><span>🎓</span> Formación</h2>
+            <div class="linea-tiempo">
+                @foreach (var est in MisDatos.Formacion)
+                {
+                    <div class="bloque">
+                        <span class="fechas">@est.Fechas</span>
+                        <h4>@est.Titulo</h4>
+                        <p class="lugar">@est.Centro</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="seccion contacto">
+        <div class="contenedor estrecho centrado">
+            <h2>¡Hablemos! 👋</h2>
+            <p class="texto">¿Tienes una oferta, una idea o una pregunta? Escríbeme y te respondo lo antes posible.</p>
+            <div class="botones centro">
+                <a href="mailto:@MisDatos.Email" class="boton boton-oro">✉️ @MisDatos.Email</a>
+                <a href="@MisDatos.LinkedIn" target="_blank" rel="noopener" class="boton boton-borde">LinkedIn</a>
+                <a href="@MisDatos.GitHub" target="_blank" rel="noopener" class="boton boton-borde">GitHub</a>
+            </div>
+            <p class="ubicacion">📍 @MisDatos.Ubicacion</p>
+        </div>
+    </section>
+</main>
+
+<footer class="pie">
+    © @DateTime.Now.Year @MisDatos.NombreCompleto · Hecho con Blazor
+</footer>

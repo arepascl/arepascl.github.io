@@ -1,0 +1,23 @@
+@using Portfolio.Datos
+
+@* Un puesto de trabajo dentro de la línea de tiempo *@
+<div class="bloque @(Destacada ? "destacada" : "")">
+    <span class="fechas">@Datos.Fechas</span>
+    <h4>@Datos.Puesto</h4>
+    <p class="lugar">@Datos.Empresa</p>
+    <p>@Datos.Descripcion</p>
+    @if (Datos.Etiquetas.Length > 0)
+    {
+        <div class="etiquetas">
+            @foreach (var e in Datos.Etiquetas)
+            {
+                <span>@e</span>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Experiencia Datos { get; set; } = default!;
+    [Parameter] public bool Destacada { get; set; }
+}
