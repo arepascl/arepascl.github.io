@@ -27,7 +27,7 @@ public static class MisDatos
         "Soy desarrollador de aplicaciones multiplataforma (DAM) y trabajo sobre todo con C# y el ecosistema .NET, " +
         "aunque también he desarrollado con Java, Spring Boot y PHP.",
         "Me gusta construir aplicaciones de principio a fin: base de datos, API, seguridad, interfaz y pruebas. " +
-        "Actualmente hago desarrollo backend con C#, .NET y Sage en Tandem Software Management.",
+        "He hecho mis prácticas como desarrollador backend con C#, .NET y Sage en Tandem Software Management.",
         "Además he trabajado varios años en recepción de hotel, lo que me ha dado trato con clientes, " +
         "trabajo en equipo y saber cómo se usa el software en el día a día."
     ];
@@ -73,7 +73,7 @@ public static class MisDatos
 
     public static readonly Experiencia[] Desarrollo =
     [
-        new("Tandem Software Management", "Desarrollador backend (prácticas)", "Oct. 2025 – Actualidad",
+        new("Tandem Software Management", "Desarrollador backend (prácticas)", "Oct. 2025 – Dic. 2026",
             "Desarrollo backend con C# y .NET, desarrollo de APIs e integración con Sage.",
             ["C#", ".NET", "API REST", "Sage"]),
     ];
