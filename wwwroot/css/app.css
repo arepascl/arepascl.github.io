@@ -1,17 +1,19 @@
-/* ===== Estilo "terminal" (a juego con el CV) · paleta esmeralda ===== */
+/* ===== Estilo "terminal" (a juego con el CV) · paleta Rosé Pine ===== */
 :root {
-    --fondo: #0B1F1B;          /* fondo general */
-    --fondo-claro: #0F2925;    /* ventanas y tarjetas */
-    --barra: #123430;          /* barra de las ventanas, etiquetas */
-    --borde: #1F4A41;
-    --acento: #34D399;         /* verde esmeralda */
-    --acento-suave: rgba(52, 211, 153, .12);
+    --fondo: #191724;          /* fondo general */
+    --fondo-claro: #1F1D2E;    /* ventanas y tarjetas */
+    --barra: #26233A;          /* barra de las ventanas, etiquetas */
+    --borde: #3A3650;
+    --acento: #EBBCBA;         /* rosa empolvado (color principal) */
+    --acento-rgb: 235, 188, 186;
+    --acento-suave: rgba(var(--acento-rgb), .14);
     --blanco: #FFFFFF;
-    --texto: #CFE9E1;
-    --texto-suave: #9CC3B7;
-    --texto-tenue: #6E968A;
-    --azul: #7DD3FC;           /* claves del JSON */
-    --amarillo: #FCD34D;       /* valores del JSON */
+    --texto: #E0DEF4;
+    --texto-suave: #B4B0CC;
+    --texto-tenue: #7C7894;
+    --azul: #C4A7E7;           /* claves del JSON (lirio) */
+    --amarillo: #F6C177;       /* valores del JSON (oro) */
+    --sobre-acento: #191724;   /* texto encima del color principal */
     --mono: "JetBrains Mono", Consolas, monospace;
 }
 
@@ -28,7 +30,7 @@ body {
 /* Rejilla de puntos muy suave en el fondo */
 body::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image: radial-gradient(rgba(52, 211, 153, .07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(var(--acento-rgb), .07) 1px, transparent 1px);
     background-size: 26px 26px;
     mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
 }
@@ -44,8 +46,8 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ===== Menú ===== */
 .menu {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 31, 27, .82); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(31, 74, 65, .6);
+    background: rgba(25, 23, 36, .82); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(58, 54, 80, .6);
 }
 .menu-dentro { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
 .logo { color: var(--texto-tenue); font-size: 15px; }
@@ -84,7 +86,7 @@ h1, h2, h3, h4, p { margin: 0; }
     transition: transform .2s, box-shadow .2s, border-color .2s, color .2s;
 }
 .boton:hover { transform: translateY(-2px); }
-.boton-acento { background: var(--acento); color: #062019; box-shadow: 0 8px 26px rgba(52, 211, 153, .25); }
+.boton-acento { background: var(--acento); color: var(--sobre-acento); box-shadow: 0 8px 26px rgba(var(--acento-rgb), .25); }
 .boton-borde { border: 1.5px solid var(--borde); color: var(--texto); }
 .boton-borde:hover { border-color: var(--acento); color: var(--acento); }
 
@@ -102,7 +104,7 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .ventana-barra span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .punto { width: 11px; height: 11px; border-radius: 50%; display: block; flex: none; }
-.punto.rojo { background: #F87171; } .punto.amarillo { background: #FBBF24; } .punto.verde { background: var(--acento); }
+.punto.rojo { background: #F87171; } .punto.amarillo { background: #FBBF24; } .punto.verde { background: #4ADE80; }
 
 .codigo { padding: 20px 22px; font-size: 13.5px; line-height: 1.8; color: var(--texto); }
 .codigo .linea { padding-left: 4ch; text-indent: -2ch; }
@@ -144,7 +146,7 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .tecnologia:hover { border-color: var(--borde); }
 /* Fondo claro detrás del icono: así se ven también los logos oscuros (MySQL, Hibernate, Odoo...) */
-.tecnologia img { width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: #E9F7F2; }
+.tecnologia img { width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: #F4F1F8; }
 
 /* Línea de tiempo (experiencia y formación) */
 .grupo { font-size: 14px; font-weight: 500; color: var(--texto-tenue); margin: 6px 0 22px; }
