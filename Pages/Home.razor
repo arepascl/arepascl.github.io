@@ -78,15 +78,15 @@
     <!-- Sobre mí -->
     <section id="sobre-mi" class="seccion">
         <div class="contenedor">
-            <h2 class="mono">// sobre-mí</h2>
+            <h2 class="mono" data-revelar>// sobre-mí</h2>
             <div class="sobre-mi">
-                <div>
+                <div data-revelar>
                     @foreach (var parrafo in MisDatos.SobreMi)
                     {
                         <p class="texto">@parrafo</p>
                     }
                 </div>
-                <Ventana Titulo="terminal">
+                <Ventana Titulo="terminal" data-revelar="zoom" style="--i:2">
                     <div class="consola mono">
                         <p><span class="prompt">$</span> whoami</p>
                         <p class="salida">@MisDatos.NombreCompleto</p>
@@ -107,11 +107,11 @@
     <!-- Stack -->
     <section id="stack" class="seccion">
         <div class="contenedor">
-            <h2 class="mono">// stack</h2>
+            <h2 class="mono" data-revelar>// stack</h2>
             <div class="rejilla-stack">
-                @foreach (var grupo in MisDatos.Habilidades)
+                @foreach (var (grupo, indice) in MisDatos.Habilidades.Select((g, i) => (g, i)))
                 {
-                    <div class="tarjeta">
+                    <div class="tarjeta" data-revelar style="--i:@indice">
                         <h3 class="mono"><span>@grupo.Emoji</span> @Clave(grupo.Titulo)/</h3>
                         <div class="tecnologias">
                             @foreach (var tec in grupo.Tecnologias)
@@ -131,26 +131,26 @@
     <!-- Experiencia -->
     <section id="experiencia" class="seccion">
         <div class="contenedor">
-            <h2 class="mono">// experiencia</h2>
+            <h2 class="mono" data-revelar>// experiencia</h2>
 
-            <h3 class="grupo mono"># desarrollo</h3>
-            <div class="linea-tiempo">
+            <h3 class="grupo mono" data-revelar># desarrollo</h3>
+            <div class="linea-tiempo" data-revelar="linea">
                 @foreach (var exp in MisDatos.Desarrollo)
                 {
                     <BloqueExperiencia Datos="exp" Destacada="true" />
                 }
             </div>
 
-            <h3 class="grupo mono"># hostelería</h3>
-            <div class="linea-tiempo">
+            <h3 class="grupo mono" data-revelar># hostelería</h3>
+            <div class="linea-tiempo" data-revelar="linea">
                 @foreach (var exp in MisDatos.Hosteleria)
                 {
                     <BloqueExperiencia Datos="exp" />
                 }
             </div>
 
-            <h3 class="grupo mono"># otros sectores</h3>
-            <div class="linea-tiempo">
+            <h3 class="grupo mono" data-revelar># otros sectores</h3>
+            <div class="linea-tiempo" data-revelar="linea">
                 @foreach (var exp in MisDatos.OtrosSectores)
                 {
                     <BloqueExperiencia Datos="exp" />
@@ -162,14 +162,14 @@
     <!-- Proyectos -->
     <section id="proyectos" class="seccion">
         <div class="contenedor">
-            <h2 class="mono">// proyectos</h2>
+            <h2 class="mono" data-revelar>// proyectos</h2>
             @foreach (var p in MisDatos.Proyectos)
             {
                 <article class="proyecto">
-                    <Ventana Titulo="@(p.Demo?.Replace("https://", "") ?? p.Nombre)">
+                    <Ventana Titulo="@(p.Demo?.Replace("https://", "") ?? p.Nombre)" data-revelar="inclinar">
                         <img src="@p.Imagen" alt="Captura de @p.Nombre" class="proyecto-imagen" />
                     </Ventana>
-                    <div class="proyecto-texto">
+                    <div class="proyecto-texto" data-revelar style="--i:2">
                         <span class="estado mono">● @p.Estado</span>
                         <h3>@p.Nombre</h3>
                         <p>@p.Descripcion</p>
@@ -198,11 +198,11 @@
     <!-- Formación -->
     <section id="formacion" class="seccion">
         <div class="contenedor">
-            <h2 class="mono">// formación</h2>
-            <div class="linea-tiempo">
+            <h2 class="mono" data-revelar>// formación</h2>
+            <div class="linea-tiempo" data-revelar="linea">
                 @foreach (var est in MisDatos.Formacion)
                 {
-                    <div class="bloque">
+                    <div class="bloque" data-revelar="izquierda">
                         <div class="bloque-cabecera">
                             <h4>@est.Titulo</h4>
                             <span class="fechas mono">@est.Fechas</span>
@@ -217,8 +217,8 @@
     <!-- Contacto -->
     <section id="contacto" class="seccion">
         <div class="contenedor estrecho">
-            <h2 class="mono">// contacto</h2>
-            <Ventana Titulo="contactar.sh">
+            <h2 class="mono" data-revelar>// contacto</h2>
+            <Ventana Titulo="contactar.sh" data-revelar="zoom">
                 <div class="contacto">
                     <p class="mono"><span class="prompt">$</span> ./contactar.sh --frank</p>
                     <h3>¿Hablamos?</h3>

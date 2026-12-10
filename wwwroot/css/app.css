@@ -64,7 +64,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .portada-dentro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
 .saludo { display: flex; align-items: center; gap: 18px; color: var(--acento); font-size: 16px; }
 .avatar {
-    width: 104px; height: 104px; border-radius: 22px; object-fit: cover; object-position: center 20%;
+    width: 150px; height: 150px; border-radius: 28px; object-fit: cover; object-position: center 20%;
     border: 2px solid var(--acento); box-shadow: 0 0 0 6px var(--acento-suave), 0 12px 30px rgba(0, 0, 0, .3);
 }
 .portada h1 {
@@ -153,7 +153,9 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Línea de tiempo (experiencia y formación) */
 .grupo { font-size: 14px; font-weight: 500; color: var(--texto-tenue); margin: 6px 0 22px; }
 .grupo:not(:first-of-type) { margin-top: 44px; }
-.linea-tiempo { border-left: 2px solid var(--borde); margin-left: 6px; padding-left: 30px; display: grid; gap: 30px; }
+.linea-tiempo { position: relative; margin-left: 6px; padding-left: 32px; display: grid; gap: 30px; }
+/* La línea vertical es un pseudo-elemento para poder animarla (crece de arriba abajo) */
+.linea-tiempo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--borde); transform-origin: top; }
 .bloque { position: relative; }
 .bloque::before {
     content: ""; position: absolute; left: -38px; top: 6px;
@@ -201,7 +203,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .cargando-cursor { color: var(--acento); animation: parpadeo 1s steps(1) infinite; }
 
 /* ===== Animación de entrada ===== */
-.portada-texto > *, .portada-codigo { animation: entrar .7s cubic-bezier(.2, .7, .2, 1) both; }
+.portada-texto > *, .portada-codigo { animation: entrar 1s var(--suave, ease-out) backwards; }
 .portada-texto > :nth-child(2) { animation-delay: .08s; }
 .portada-texto > :nth-child(3) { animation-delay: .16s; }
 .portada-texto > :nth-child(4) { animation-delay: .24s; }
@@ -218,7 +220,7 @@ h1, h2, h3, h4, p { margin: 0; }
     .menu nav a:not(.menu-contacto) { display: none; }
 }
 @media (max-width: 520px) {
-    .avatar { width: 84px; height: 84px; border-radius: 18px; }
+    .avatar { width: 116px; height: 116px; border-radius: 24px; }
     .contenedor { padding: 0 18px; }
     .codigo { font-size: 12px; padding: 16px; }
     .bloque-cabecera { flex-direction: column; gap: 2px; }
@@ -238,3 +240,87 @@ h1, h2, h3, h4, p { margin: 0; }
 .boton-cv { border-style: dashed; }
 .enlace-cv { color: var(--acento); text-decoration: underline; text-underline-offset: 3px; }
 .enlace-cv:hover { text-decoration-thickness: 2px; }
+
+/* ===== Animaciones al hacer scroll (las activa js/animaciones.js) ===== */
+/* Solo se ocultan si el script está funcionando (clase "animar" en <html>): sin JavaScript, todo se ve normal.
+   Curva "expo-out": arranca rápido y frena muy suave, por eso se siente fluido sin ser exagerado. */
+:root { --suave: cubic-bezier(.16, 1, .3, 1); }
+
+/* Scroll suave (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+.animar [data-revelar] {
+    opacity: 0; transform: translateY(18px); filter: blur(5px);
+    transition: opacity .9s var(--suave), transform 1.1s var(--suave), filter .9s var(--suave);
+    transition-delay: calc(var(--i, 0) * 70ms);
+}
+.animar [data-revelar="izquierda"] { transform: translateX(-16px); }
+.animar [data-revelar="zoom"] { transform: scale(.97) translateY(14px); }
+.animar [data-revelar="inclinar"] { transform: translateY(28px) scale(.98); }
+.animar [data-revelar="linea"] { opacity: 1; transform: none; filter: none; }
+.animar [data-revelar].visible { opacity: 1; transform: none; filter: none; }
+
+/* Títulos: la raya de "// sección ————" se dibuja de izquierda a derecha */
+.animar .seccion h2[data-revelar]::after { transform: scaleX(0); transform-origin: left; transition: transform 1.4s .15s var(--suave); }
+.animar .seccion h2.visible::after { transform: scaleX(1); }
+
+/* Línea de tiempo: la línea crece hacia abajo, despacio */
+.animar .linea-tiempo::before { transform: scaleY(0); transition: transform 1.6s var(--suave); }
+.animar .linea-tiempo.visible::before { transform: scaleY(1); }
+
+/* Stack: los iconos aparecen en cascada, muy rápido y sin rebote */
+.animar .tarjeta[data-revelar] .tecnologia { opacity: 0; transform: translateY(6px); transition: opacity .6s var(--suave), transform .6s var(--suave); }
+.animar .tarjeta.visible .tecnologia { opacity: 1; transform: none; }
+.animar .tarjeta.visible .tecnologia:nth-child(1) { transition-delay: calc(var(--i, 0) * 70ms + 0.15s); }
+.animar .tarjeta.visible .tecnologia:nth-child(2) { transition-delay: calc(var(--i, 0) * 70ms + 0.20s); }
+.animar .tarjeta.visible .tecnologia:nth-child(3) { transition-delay: calc(var(--i, 0) * 70ms + 0.25s); }
+.animar .tarjeta.visible .tecnologia:nth-child(4) { transition-delay: calc(var(--i, 0) * 70ms + 0.30s); }
+.animar .tarjeta.visible .tecnologia:nth-child(5) { transition-delay: calc(var(--i, 0) * 70ms + 0.35s); }
+.animar .tarjeta.visible .tecnologia:nth-child(6) { transition-delay: calc(var(--i, 0) * 70ms + 0.40s); }
+
+/* Terminal de "Sobre mí": las líneas salen una a una, como si se escribieran */
+.animar .ventana[data-revelar] .consola p { opacity: 0; transition: opacity .35s; }
+.animar .ventana.visible .consola p { opacity: 1; }
+.animar .ventana.visible .consola p:nth-child(1) { transition-delay: 0.35s; }
+.animar .ventana.visible .consola p:nth-child(2) { transition-delay: 0.51s; }
+.animar .ventana.visible .consola p:nth-child(3) { transition-delay: 0.67s; }
+.animar .ventana.visible .consola p:nth-child(4) { transition-delay: 0.83s; }
+.animar .ventana.visible .consola p:nth-child(5) { transition-delay: 0.99s; }
+.animar .ventana.visible .consola p:nth-child(6) { transition-delay: 1.15s; }
+.animar .ventana.visible .consola p:nth-child(7) { transition-delay: 1.31s; }
+.animar .ventana.visible .consola p:nth-child(8) { transition-delay: 1.47s; }
+.animar .ventana.visible .consola p:nth-child(9) { transition-delay: 1.63s; }
+.animar .ventana.visible .consola p:nth-child(10) { transition-delay: 1.79s; }
+
+/* Portada: las líneas del frank.json aparecen una a una al cargar */
+.animar .portada-codigo .codigo > div { animation: linea-json .6s var(--suave) both; }
+.animar .portada-codigo .codigo > div:nth-child(2) { animation-delay: 0.45s; }
+.animar .portada-codigo .codigo > div:nth-child(3) { animation-delay: 0.54s; }
+.animar .portada-codigo .codigo > div:nth-child(4) { animation-delay: 0.63s; }
+.animar .portada-codigo .codigo > div:nth-child(5) { animation-delay: 0.72s; }
+.animar .portada-codigo .codigo > div:nth-child(6) { animation-delay: 0.81s; }
+.animar .portada-codigo .codigo > div:nth-child(7) { animation-delay: 0.90s; }
+.animar .portada-codigo .codigo > div:nth-child(8) { animation-delay: 0.99s; }
+.animar .portada-codigo .codigo > div:nth-child(9) { animation-delay: 1.08s; }
+.animar .portada-codigo .codigo > div:nth-child(10) { animation-delay: 1.17s; }
+@keyframes linea-json { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* Parallax de la portada: lo mueve el script con "translate" y "opacity" */
+.portada-texto, .portada-codigo { will-change: translate, opacity; }
+
+/* Barra de progreso arriba del todo */
+.progreso {
+    position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 20;
+    background: var(--acento); transform: scaleX(0); transform-origin: left;
+}
+
+/* Menú: la sección que estás viendo */
+.menu nav a { position: relative; }
+.menu nav a.activo { color: var(--acento); }
+.menu nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px;
+    background: var(--acento); transform: scaleX(0); transition: transform .5s var(--suave);
+}
+.menu nav a.activo::after { transform: scaleX(1); }

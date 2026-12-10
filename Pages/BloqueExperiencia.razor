@@ -1,7 +1,7 @@
 @using Portfolio.Datos
 
 @* Un puesto de trabajo dentro de la línea de tiempo *@
-<div class="bloque @(Destacada ? "destacada" : "")">
+<div class="bloque @(Destacada ? "destacada" : "")" data-revelar="izquierda">
     <div class="bloque-cabecera">
         <h4>@Datos.Puesto <span class="empresa">· @Datos.Empresa</span></h4>
         <span class="fechas mono">@Datos.Fechas</span>

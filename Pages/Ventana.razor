@@ -1,5 +1,5 @@
 @* Marco de "ventana" con los tres puntos de colores (como un editor o una terminal) *@
-<div class="ventana">
+<div class="ventana" @attributes="Atributos">
     <div class="ventana-barra mono">
         <i class="punto rojo"></i><i class="punto amarillo"></i><i class="punto verde"></i>
         <span>@Titulo</span>
@@ -10,4 +10,7 @@
 @code {
     [Parameter] public string Titulo { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    // Atributos extra (por ejemplo data-revelar para la animación al hacer scroll)
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Atributos { get; set; }
 }
