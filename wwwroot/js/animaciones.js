@@ -10,7 +10,8 @@
     document.documentElement.classList.add('animar');
 
     // --- 1. Scroll suave ---
-    const lenis = window.Lenis ? new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 }) : null;
+    // lerp = cuánto "alcanza" el scroll a la rueda en cada fotograma (más alto = más ágil, menos inercia)
+    const lenis = window.Lenis ? new Lenis({ lerp: 0.16, wheelMultiplier: 1.1 }) : null;
     if (lenis) {
         (function bucle(t) { lenis.raf(t); requestAnimationFrame(bucle); })(performance.now());
         // Los enlaces del menú (#seccion) también se desplazan suave, dejando sitio al menú fijo
@@ -19,7 +20,7 @@
             const destino = a && document.querySelector(a.getAttribute('href'));
             if (!destino) return;
             e.preventDefault();
-            lenis.scrollTo(destino, { offset: -76, duration: 1.2 });
+            lenis.scrollTo(destino, { offset: -76, duration: 0.9 });
         });
     }
 
