@@ -1,19 +1,21 @@
-/* ===== Estilo "terminal" (a juego con el CV) · paleta Rosé Pine ===== */
+/* ===== Estilo "terminal" (a juego con el CV) · paleta Everforest ===== */
 :root {
-    --fondo: #191724;          /* fondo general */
-    --fondo-claro: #1F1D2E;    /* ventanas y tarjetas */
-    --barra: #26233A;          /* barra de las ventanas, etiquetas */
-    --borde: #3A3650;
-    --acento: #EBBCBA;         /* rosa empolvado (color principal) */
-    --acento-rgb: 235, 188, 186;
+    --fondo: #2D353B;          /* fondo general (verde grisáceo) */
+    --fondo-claro: #343F44;    /* ventanas y tarjetas */
+    --barra: #3D484D;          /* barra de las ventanas, etiquetas */
+    --borde: #4F5B58;
+    --acento: #A7C080;         /* verde salvia (color principal) */
+    --acento-rgb: 167, 192, 128;
     --acento-suave: rgba(var(--acento-rgb), .14);
-    --blanco: #FFFFFF;
-    --texto: #E0DEF4;
-    --texto-suave: #B4B0CC;
-    --texto-tenue: #7C7894;
-    --azul: #C4A7E7;           /* claves del JSON (lirio) */
-    --amarillo: #F6C177;       /* valores del JSON (oro) */
-    --sobre-acento: #191724;   /* texto encima del color principal */
+    --blanco: #F2EBD9;         /* títulos */
+    --texto: #D3C6AA;
+    --texto-suave: #B4AA92;
+    --texto-tenue: #859289;
+    --azul: #7FBBB3;           /* claves del JSON */
+    --amarillo: #DBBC7F;       /* valores del JSON */
+    --sobre-acento: #1E2326;   /* texto encima del color principal */
+    --menu-rgb: 45, 53, 59;    /* fondo del menú (semitransparente) */
+    --sombra: 0 24px 60px rgba(0, 0, 0, .28);
     --mono: "JetBrains Mono", Consolas, monospace;
 }
 
@@ -46,8 +48,8 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ===== Menú ===== */
 .menu {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(25, 23, 36, .82); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(58, 54, 80, .6);
+    background: rgba(var(--menu-rgb), .85); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
 }
 .menu-dentro { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
 .logo { color: var(--texto-tenue); font-size: 15px; }
@@ -63,7 +65,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .saludo { display: flex; align-items: center; gap: 18px; color: var(--acento); font-size: 16px; }
 .avatar {
     width: 104px; height: 104px; border-radius: 22px; object-fit: cover; object-position: center 20%;
-    border: 2px solid var(--acento); box-shadow: 0 0 0 6px var(--acento-suave), 0 14px 40px rgba(0, 0, 0, .35);
+    border: 2px solid var(--acento); box-shadow: 0 0 0 6px var(--acento-suave), 0 12px 30px rgba(0, 0, 0, .3);
 }
 .portada h1 {
     font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; font-weight: 800;
@@ -96,7 +98,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ===== Ventanas (editor / terminal) ===== */
 .ventana {
     background: var(--fondo-claro); border: 1px solid var(--borde); border-radius: 16px;
-    overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+    overflow: hidden; box-shadow: var(--sombra);
 }
 .ventana-barra {
     display: flex; align-items: center; gap: 7px; padding: 12px 16px;
