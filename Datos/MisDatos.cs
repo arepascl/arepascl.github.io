@@ -20,14 +20,14 @@ public static class MisDatos
     public const string GitHub = "https://github.com/arepascl";
 
     public const string Intro =
-        "Desarrollo aplicaciones completas, de la base de datos a la interfaz, sobre todo con C# y .NET.";
+        "Desarrollo full stack, backend y frontend: aplicaciones completas, de la base de datos a la interfaz, sobre todo con C# y .NET.";
 
     public static readonly string[] SobreMi =
     [
         "Soy desarrollador de aplicaciones multiplataforma (DAM) y trabajo sobre todo con C# y el ecosistema .NET, " +
         "aunque también he desarrollado con Java, Spring Boot y PHP.",
         "Me gusta construir aplicaciones de principio a fin: base de datos, API, seguridad, interfaz y pruebas. " +
-        "He hecho mis prácticas como desarrollador backend con C#, .NET y Sage en Tandem Software Management.",
+        "He hecho mis prácticas de desarrollo backend con C# y .NET, creando APIs, en Tandem Software Management.",
         "Además he trabajado varios años en recepción de hotel, lo que me ha dado trato con clientes, " +
         "trabajo en equipo y saber cómo se usa el software en el día a día."
     ];
@@ -48,12 +48,15 @@ public static class MisDatos
         [
             new(".NET / ASP.NET Core", $"{Devicon}/dotnetcore/dotnetcore-original.svg"),
             new("Spring Boot", $"{Devicon}/spring/spring-original.svg"),
+            new("EF Core", $"{Devicon}/entityframeworkcore/entityframeworkcore-original.svg"),
             new("Hibernate", $"{Devicon}/hibernate/hibernate-original.svg"),
             new("API REST", $"{Devicon}/swagger/swagger-original.svg"),
         ]),
         new("Frontend", "🎨",
         [
             new("Blazor", $"{Devicon}/blazor/blazor-original.svg"),
+            new("React", $"{Devicon}/react/react-original.svg"),
+            new("Vue", $"{Devicon}/vuejs/vuejs-original.svg"),
             new("Bootstrap", $"{Devicon}/bootstrap/bootstrap-original.svg"),
         ]),
         new("Bases de datos", "🗄️",
@@ -67,21 +70,23 @@ public static class MisDatos
             new("Git", $"{Devicon}/git/git-original.svg"),
             new("Visual Studio", $"{Devicon}/visualstudio/visualstudio-original.svg"),
             new("Odoo", "https://cdn.simpleicons.org/odoo/714B67"),
-            new("Trello", $"{Devicon}/trello/trello-original.svg"),
         ]),
     ];
 
     public static readonly Experiencia[] Desarrollo =
     [
-        new("Tandem Software Management", "Desarrollador backend (prácticas)", "Oct. 2025 – Dic. 2026",
-            "Desarrollo backend con C# y .NET, desarrollo de APIs e integración con Sage.",
-            ["C#", ".NET", "API REST", "Sage"]),
+        new("Tandem Software Management", "Estudiante de prácticas · Desarrollo", "Oct. 2026 – Dic. 2026",
+            "Desarrollo backend con C# y .NET y desarrollo de APIs.",
+            ["C#", ".NET", "API REST"]),
     ];
 
     public static readonly Experiencia[] Hosteleria =
     [
         new("Hotel Mezquita", "Recepcionista", "Abr. 2025 – Actualidad",
             "Gestión administrativa, control de reservas y atención a los huéspedes con distintas aplicaciones turísticas.",
+            []),
+        new("Atmosfera Gastrobar", "Camarero", "Ene. 2024 – Mar. 2025",
+            "Servicio en barra y sala, uso de PDA, montaje de mesas y cierre de caja.",
             []),
         new("AC Hotel Córdoba", "Recepcionista", "Jun. 2023 – Ago. 2023",
             "Check-in y check-out, atención en recepción y teléfono, arqueo de caja y turnos rotativos.",
