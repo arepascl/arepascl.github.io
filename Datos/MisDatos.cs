@@ -12,8 +12,8 @@ public record Idioma(string Nombre, string Nivel);
 public static class MisDatos
 {
     public const string Nombre = "Frank Clemente";
-    public const string NombreCompleto = "Frank Clemente Perret-Gentil Blanco";
-    public const string Puesto = "Desarrollador de Aplicaciones Multiplataforma";
+    public const string NombreCompleto = "Frank Clemente Perret-Gentil";
+    public const string Puesto = "Estudiante de DAM · Desarrollo full stack: backend y frontend";
     public const string Ubicacion = "Córdoba, España";
     public const string Email = "clemengb181@gmail.com";
     public const string LinkedIn = "https://www.linkedin.com/in/frank-clemente-perret-gentil-163a05228/";
@@ -25,7 +25,7 @@ public static class MisDatos
 
     public static readonly string[] SobreMi =
     [
-        "Soy desarrollador de aplicaciones multiplataforma (DAM) y trabajo sobre todo con C# y el ecosistema .NET, " +
+        "Soy estudiante de Desarrollo de Aplicaciones Multiplataforma (DAM) con prácticas en desarrollo de software. Trabajo sobre todo con C# y el ecosistema .NET, " +
         "aunque también he desarrollado con Java, Spring Boot y PHP.",
         "Me gusta construir aplicaciones de principio a fin: base de datos, API, seguridad, interfaz y pruebas. " +
         "He hecho mis prácticas de desarrollo backend con C# y .NET, creando APIs, en Tandem Software Management.",
@@ -112,7 +112,7 @@ public static class MisDatos
 
     public static readonly Estudio[] Formacion =
     [
-        new("Técnico Superior en Desarrollo de Aplicaciones Multiplataforma", "IES Trassierra · Córdoba", "2023 – 2026"),
+        new("Técnico Superior en Desarrollo de Aplicaciones Multiplataforma", "IES Trassierra · Córdoba", "2023 – en curso"),
         new("Técnico Superior en Química y Salud Ambiental", "Colegio Diocesano Sansueña · Córdoba", "2021 – 2023"),
         new("Técnico Superior en Empresas Turísticas", "Instituto Universitario de Nuevas Profesiones (IUNP)", "2018 – 2020"),
     ];
