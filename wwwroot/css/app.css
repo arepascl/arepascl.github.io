@@ -58,10 +58,10 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ===== Portada ===== */
 .portada { padding: 80px 0 100px; }
 .portada-dentro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
-.saludo { display: flex; align-items: center; gap: 14px; color: var(--acento); font-size: 16px; }
+.saludo { display: flex; align-items: center; gap: 18px; color: var(--acento); font-size: 16px; }
 .avatar {
-    width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
-    border: 2px solid var(--acento); box-shadow: 0 0 0 5px var(--acento-suave);
+    width: 104px; height: 104px; border-radius: 22px; object-fit: cover; object-position: center 20%;
+    border: 2px solid var(--acento); box-shadow: 0 0 0 6px var(--acento-suave), 0 14px 40px rgba(0, 0, 0, .35);
 }
 .portada h1 {
     font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; font-weight: 800;
@@ -214,6 +214,7 @@ h1, h2, h3, h4, p { margin: 0; }
     .menu nav a:not(.menu-contacto) { display: none; }
 }
 @media (max-width: 520px) {
+    .avatar { width: 84px; height: 84px; border-radius: 18px; }
     .contenedor { padding: 0 18px; }
     .codigo { font-size: 12px; padding: 16px; }
     .bloque-cabecera { flex-direction: column; gap: 2px; }
