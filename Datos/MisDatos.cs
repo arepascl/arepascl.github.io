@@ -97,6 +97,13 @@ public static class MisDatos
             ["Hotel AM", "Booking.com"]),
     ];
 
+    public static readonly Experiencia[] OtrosSectores =
+    [
+        new("ANTICIMEX Córdoba", "Técnico en Control de Plagas (prácticas)", "Mar. 2023 – Jun. 2023",
+            "Desratización, desinsectación y desinfección, trampas de monitoreo y captura, y uso de herramientas informáticas en la nube.",
+            []),
+    ];
+
     public static readonly Proyecto[] Proyectos =
     [
         new("Recepción 360",
