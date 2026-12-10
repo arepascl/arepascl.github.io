@@ -233,3 +233,8 @@ h1, h2, h3, h4, p { margin: 0; }
     display: none; left: 0; padding: .6rem 1.25rem .7rem; position: fixed; width: 100%; z-index: 1000;
 }
 #blazor-error-ui .dismiss { cursor: pointer; position: absolute; right: .75rem; top: .5rem; }
+
+/* Descargar CV: borde de rayas, como un archivo */
+.boton-cv { border-style: dashed; }
+.enlace-cv { color: var(--acento); text-decoration: underline; text-underline-offset: 3px; }
+.enlace-cv:hover { text-decoration-thickness: 2px; }

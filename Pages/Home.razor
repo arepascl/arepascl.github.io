@@ -32,6 +32,10 @@
             <div class="botones">
                 <a href="#proyectos" class="boton boton-acento">Ver proyectos →</a>
                 <a href="#contacto" class="boton boton-borde mono">$ contactar</a>
+                <a href="@MisDatos.Cv" download class="boton boton-borde boton-cv mono">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                    Descargar CV
+                </a>
             </div>
             <div class="redes mono">
                 <a href="@MisDatos.GitHub" target="_blank" rel="noopener">github ↗</a>
@@ -92,6 +96,8 @@
                         <p class="salida">@string.Join("  ", MisDatos.Idiomas.Select(i => $"{i.Nombre.ToLower()}_{i.Nivel.ToLower()}"))</p>
                         <p><span class="prompt">$</span> estado</p>
                         <p class="salida verde">● disponible para trabajar</p>
+                        <p><span class="prompt">$</span> wget cv.pdf</p>
+                        <p class="salida"><a href="@MisDatos.Cv" download class="enlace-cv">↓ Descargar mi CV (PDF)</a></p>
                     </div>
                 </Ventana>
             </div>

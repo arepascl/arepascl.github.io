@@ -18,6 +18,7 @@ public static class MisDatos
     public const string Email = "clemengb181@gmail.com";
     public const string LinkedIn = "https://www.linkedin.com/in/frank-clemente-perret-gentil-163a05228/";
     public const string GitHub = "https://github.com/arepascl";
+    public const string Cv = "cv/CV-Frank-Clemente.pdf";
 
     public const string Intro =
         "Desarrollo full stack, backend y frontend: aplicaciones completas, de la base de datos a la interfaz, sobre todo con C# y .NET.";
